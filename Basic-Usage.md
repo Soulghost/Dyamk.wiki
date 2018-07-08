@@ -74,3 +74,15 @@ Dyamk_Method_2(int, add, int, a, int, b) {
     return a + b;
 }
 ```
+
+Then you can use `Dyamk_AddMethod` to add it to a class.
+The `Dyamk_AddMethod` macro function using objc runtime to add or replace an instance method.
+
+```objc
+// declare
+Dyamk_AddMethod(class_name, SEL, function_name, type_encoding);
+
+// usage
+Dyamk_AddMethod(SomeClass, @selector(add::), add, v@:ii);
+```
+The function will add a prefix for the function and convert a C or C++ function to an IMP for the objc message resolving, and the last param is type encoding for objc runtime, you can learn it from [https://nshipster.com/type-encodings/](https://nshipster.com/type-encodings/).

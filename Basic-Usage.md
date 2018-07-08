@@ -112,7 +112,6 @@ void __dyamk_debug_code_goes_here() {
     UIButton *addBtn = [UIButton buttonWithType:UIButtonTypeContactAdd];
     addBtn.center = self.view.center;
     Dyamk_AddMethod(UIViewController, @selector(addClick:), onClick, v@:@);
-    Dyamk_AddMethod(UIViewController, @selector(add:andB:), add, v@:ii);
     [addBtn addTarget:self action:@selector(addClick:) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:addBtn];
 }

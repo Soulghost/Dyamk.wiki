@@ -93,9 +93,6 @@ The function will add a prefix for the function and convert a C or C++ function 
 //  DyamkCodePlayground.m
 //  DyamkInjector
 //
-//  Created by soulghost on 22/6/2018.
-//  Copyright © 2018 soulghost. All rights reserved.
-//
 
 #import <UIKit/UIKit.h>
 #import "DyamkUIAspectTool.h"

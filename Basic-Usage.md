@@ -1,4 +1,5 @@
 ## Installation
+### Dyamk Injector
 - Clone the repo and go into it.
 ```bash
 git clone https://github.com/Soulghost/Dyamk
@@ -12,12 +13,35 @@ sh install.sh
 
 - Some scripts are written in Python3, so you needs Python3 environment, if you don't have it, try [pyenv](https://github.com/pyenv/pyenv). 
 
+### Dyamk Host Client
+- copy the `DyamkClient.podspec` and `Dyamk` dir to your app's root dir, make sure these two files are in the same location, then you can use CocoaPods to install it.
+```ruby
+pod 'DyamkClient', :path => '../DyamkClient.podspec'
+```
+
 ## Configuration
 - open the `DyamkInjector.xcodeproj` with Xcode in the `DyamkInjector` dir.
 - change the build target to `Build Me`.
 - open the `Build Settings` tab, and select the target `BuildMe`, find the configuration key `DYAMK_PYTHON3_PATH` and change it to your python3 path, you can use `which python3` in the shell to find it.
 
 ## How to get start
+### Start a debug server in the host app with Dyamk.
+```objc
+#import <DyamkClient/DYAEngine.h>
+// ...
+- (void)someEntryInHostAppToInject {
+    [super viewDidLoad];
+    self.dyaEngine = [[DYAEngine alloc] init];
+    NSError *dyaError = nil;
+    [self.dyaEngine startAtPort:2224 error:&dyaError];
+    if (dyaError) {
+        NSLog(@"Error: %@", dyaError);
+    } else {
+        NSLog(@"DYA Server start at 2224");
+    }
+}
+```
+
 All of your code should go in the `DyamkCodePlayground` class in the `DyamkInjector` Project, there is a `__dyamk_debug_code_goes_here` function for you, you can think it as the main function for your dylib.
 
 ```objc

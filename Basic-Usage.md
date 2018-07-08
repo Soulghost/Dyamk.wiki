@@ -70,7 +70,7 @@ such as Dyamk_Method_2.
 Dyamk_Method_2(return_value_type, function_name, param1_type, param1_name, param2_type, param2_name);
 
 // usage
-Dyamk_Method_2(int, add, int, a, int b) {
+Dyamk_Method_2(int, add, int, a, int, b) {
     return a + b;
 }
 ```

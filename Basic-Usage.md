@@ -88,7 +88,7 @@ Dyamk_AddMethod(SomeClass, @selector(add::), add, v@:ii);
 The function will add a prefix for the function and convert a C or C++ function to an IMP for the objc message resolving, and the last param is type encoding for objc runtime, you can learn it from [https://nshipster.com/type-encodings/](https://nshipster.com/type-encodings/).
 
 ## Example for bind an event for button click.
-```
+```objc
 //
 //  DyamkCodePlayground.m
 //  DyamkInjector

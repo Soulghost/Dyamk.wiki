@@ -86,3 +86,39 @@ Dyamk_AddMethod(class_name, SEL, function_name, type_encoding);
 Dyamk_AddMethod(SomeClass, @selector(add::), add, v@:ii);
 ```
 The function will add a prefix for the function and convert a C or C++ function to an IMP for the objc message resolving, and the last param is type encoding for objc runtime, you can learn it from [https://nshipster.com/type-encodings/](https://nshipster.com/type-encodings/).
+
+## Example for bind an event for button click.
+```
+//
+//  DyamkCodePlayground.m
+//  DyamkInjector
+//
+//  Created by soulghost on 22/6/2018.
+//  Copyright © 2018 soulghost. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+#import "DyamkUIAspectTool.h"
+#import <objc/runtime.h>
+#import "DyamkEventTool.h"
+
+Dyamk_Method_1(void, onClick, id, sender) {
+    NSLog(@"sender is %@", sender);
+    // add btn's event handle goes here
+}
+
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wundeclared-selector"
+
+void __dyamk_debug_code_goes_here() {
+    UIViewController *self = dya_presentControllerForDebug();
+    UIButton *addBtn = [UIButton buttonWithType:UIButtonTypeContactAdd];
+    addBtn.center = self.view.center;
+    Dyamk_AddMethod(UIViewController, @selector(addClick:), onClick, v@:@);
+    Dyamk_AddMethod(UIViewController, @selector(add:andB:), add, v@:ii);
+    [addBtn addTarget:self action:@selector(addClick:) forControlEvents:UIControlEventTouchUpInside];
+    [self.view addSubview:addBtn];
+}
+
+#pragma clang diagnostic pop
+```

@@ -57,5 +57,20 @@ You can create a new controller by call `dya_presentControllerForDebug` function
 ```objc
 void __dyamk_debug_code_goes_here() {
     UIViewController *self = dya_presentControllerForDebug();
+    self.view.backgroundColor = [UIColor lightGrayColor];
+}
+```
+
+## Dynamic Event Bind
+You can use `Dyamk_Method_N` macro function to create a method's imp, a `Dyamk_Method_N` recevies `2 + 2*N` params, they are: return type, name and param list.
+
+such as Dyamk_Method_2.
+```
+// declare
+Dyamk_Method_2(return_value_type, function_name, param1_type, param1_name, param2_type, param2_name);
+
+// usage
+Dyamk_Method_2(int, add, int, a, int b) {
+    return a + b;
 }
 ```
